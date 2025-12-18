@@ -1,0 +1,63 @@
+/* App Container Styles */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+    background: var(--bg-primary);
+}
+
+.main-content.view-assistant {
+    padding: 12px;
+}
+
+.main-content.view-onboarding {
+    padding: 0;
+    background: transparent;
+}
+
+.main-content.view-customize,
+.main-content.view-help,
+.main-content.view-history {
+    padding: 0;
+}
+
+.view-container {
+    height: 100%;
+    width: 100%;
+}
+
+/* Loading State */
+.app-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    background: var(--bg-primary);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-default);
+    border-top-color: var(--text-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

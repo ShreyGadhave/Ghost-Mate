@@ -1,0 +1,202 @@
+/* AssistantView Component Styles */
+
+.assistant-view {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Response Container */
+.response-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-subtle);
+    font-size: 15px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    user-select: text;
+    cursor: text;
+}
+
+.response-container * {
+    user-select: text;
+    cursor: text;
+}
+
+.response-container a {
+    cursor: pointer;
+}
+
+/* Input Bar */
+.input-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--bg-glass);
+    color: var(--text-primary);
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.nav-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Response Counter */
+.response-counter {
+    font-size: 11px;
+    font-family: 'SF Mono', Monaco, 'Fira Code', monospace;
+    color: var(--text-muted);
+    min-width: 45px;
+    text-align: center;
+}
+
+/* Text Input */
+.text-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-default);
+    border-radius: 0;
+    color: var(--text-primary);
+    font-size: 13px;
+    transition: border-color var(--transition-fast);
+}
+
+.text-input:focus {
+    outline: none;
+    border-bottom-color: var(--text-accent);
+}
+
+.text-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Analyze Button */
+.analyze-btn-wrapper {
+    position: relative;
+}
+
+.analyze-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.analyze-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.analyze-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.usage-count {
+    font-size: 11px;
+    font-family: 'SF Mono', Monaco, monospace;
+    opacity: 0.8;
+}
+
+/* Tooltip */
+.analyze-tooltip {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: all var(--transition-fast);
+    z-index: 100;
+}
+
+.analyze-btn-wrapper:hover .analyze-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.tooltip-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.tooltip-label {
+    color: var(--text-secondary);
+}
+
+.tooltip-value {
+    font-family: 'SF Mono', Monaco, monospace;
+    color: var(--text-primary);
+}
+
+.tooltip-note {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* Tooltip Arrow */
+.analyze-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    border: 6px solid transparent;
+    border-top-color: var(--bg-primary);
+}

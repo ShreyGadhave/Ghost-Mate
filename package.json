@@ -1,8 +1,8 @@
 {
-    "name": "cheating-daddy",
-    "productName": "cheating-daddy",
-    "version": "0.5.0",
-    "description": "cheating daddy",
+    "name": "ghostmate",
+    "productName": "GhostMate",
+    "version": "1.0.0",
+    "description": "GhostMate - Your Invisible AI Meeting Assistant. Real-time AI help during interviews, meetings, and presentations.",
     "main": "src/index.js",
     "scripts": {
         "start": "electron-forge start",
@@ -12,20 +12,31 @@
         "lint": "echo \"No linting configured\""
     },
     "keywords": [
-        "cheating daddy",
-        "cheating daddy ai",
-        "cheating daddy ai assistant",
-        "cheating daddy ai assistant for interviews",
-        "cheating daddy ai assistant for interviews"
+        "ghostmate",
+        "ai assistant",
+        "meeting assistant",
+        "interview helper",
+        "real-time ai",
+        "stealth ai",
+        "incognito mode",
+        "gemini ai"
     ],
     "author": {
-        "name": "sohzm",
-        "email": "sohambharambe9@gmail.com"
+        "name": "Your Name",
+        "email": "your.email@example.com"
     },
-    "license": "GPL-3.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": ""
+    },
     "dependencies": {
         "@google/genai": "^1.2.0",
-        "electron-squirrel-startup": "^1.0.1"
+        "electron-squirrel-startup": "^1.0.1",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-markdown": "^9.0.1",
+        "react-syntax-highlighter": "^15.5.0"
     },
     "devDependencies": {
         "@electron-forge/cli": "^7.8.1",
@@ -38,6 +49,8 @@
         "@electron-forge/plugin-fuses": "^7.8.1",
         "@electron/fuses": "^1.8.0",
         "@reforged/maker-appimage": "^5.0.0",
-        "electron": "^30.0.5"
+        "@vitejs/plugin-react": "^4.2.1",
+        "electron": "^30.0.5",
+        "vite": "^5.4.2"
     }
 }

@@ -138,12 +138,10 @@ async function initializeGemini(profile = 'interview', language = 'en-US') {
     if (apiKey) {
         const prefs = await storage.getPreferences();
         const success = await ipcRenderer.invoke('initialize-gemini', apiKey, prefs.customPrompt || '', profile, language);
-        if (success) {
-            cheatingDaddy.setStatus('Live');
-        } else {
-            cheatingDaddy.setStatus('error');
-        }
+        console.log('Gemini initialization result:', success);
+        return success;
     }
+    return false;
 }
 
 // Listen for status updates
@@ -415,6 +413,11 @@ function setupWindowsLoopbackProcessing() {
     audioProcessor.connect(audioContext.destination);
 }
 
+const MANUAL_SCREENSHOT_PROMPT = `Help me on this page, give me the answer no bs, complete answer.
+So if its a code question, give me the approach in few bullet points, then the entire code. Also if theres anything else i need to know, tell me.
+If its a question about the website, give me the answer no bs, complete answer.
+If its a mcq question, give me the answer no bs, complete answer.`;
+
 async function captureScreenshot(imageQuality = 'medium', isManual = false) {
     console.log(`Capturing ${isManual ? 'manual' : 'automated'} screenshot...`);
     if (!mediaStream) return;
@@ -492,6 +495,7 @@ async function captureScreenshot(imageQuality = 'medium', isManual = false) {
 
                 const result = await ipcRenderer.invoke('send-image-content', {
                     data: base64data,
+                    prompt: MANUAL_SCREENSHOT_PROMPT,
                 });
 
                 if (result.success) {
@@ -506,11 +510,6 @@ async function captureScreenshot(imageQuality = 'medium', isManual = false) {
         qualityValue
     );
 }
-
-const MANUAL_SCREENSHOT_PROMPT = `Help me on this page, give me the answer no bs, complete answer.
-So if its a code question, give me the approach in few bullet points, then the entire code. Also if theres anything else i need to know, tell me.
-If its a question about the website, give me the answer no bs, complete answer.
-If its a mcq question, give me the answer no bs, complete answer.`;
 
 async function captureManualScreenshot(imageQuality = null) {
     console.log('Manual screenshot triggered');
@@ -725,8 +724,13 @@ function handleShortcut(shortcutKey) {
     }
 }
 
-// Create reference to the main app element
-const cheatingDaddyApp = document.querySelector('cheating-daddy-app');
+// Reference to React app element holder (will be set by React)
+let cheatingDaddyApp = null;
+
+// Function to set the app reference from React
+function setAppReference(appRef) {
+    cheatingDaddyApp = appRef;
+}
 
 // ============ THEME SYSTEM ============
 const theme = {
@@ -925,14 +929,30 @@ const cheatingDaddy = {
     element: () => cheatingDaddyApp,
     e: () => cheatingDaddyApp,
 
-    // App state functions - access properties directly from the app element
-    getCurrentView: () => cheatingDaddyApp.currentView,
-    getLayoutMode: () => cheatingDaddyApp.layoutMode,
+    // App state functions - with safe null checks for React integration
+    getCurrentView: () => cheatingDaddyApp?.currentView || 'main',
+    getLayoutMode: () => cheatingDaddyApp?.layoutMode || 'normal',
 
-    // Status and response functions
-    setStatus: text => cheatingDaddyApp.setStatus(text),
-    addNewResponse: response => cheatingDaddyApp.addNewResponse(response),
-    updateCurrentResponse: response => cheatingDaddyApp.updateCurrentResponse(response),
+    // Status and response functions - safe for React
+    setStatus: text => {
+        if (typeof cheatingDaddyApp?.setStatus === 'function') {
+            cheatingDaddyApp.setStatus(text);
+        }
+        console.log('Status:', text);
+    },
+    addNewResponse: response => {
+        if (typeof cheatingDaddyApp?.addNewResponse === 'function') {
+            cheatingDaddyApp.addNewResponse(response);
+        }
+    },
+    updateCurrentResponse: response => {
+        if (typeof cheatingDaddyApp?.updateCurrentResponse === 'function') {
+            cheatingDaddyApp.updateCurrentResponse(response);
+        }
+    },
+
+    // Set React app reference
+    setAppReference,
 
     // Core functionality
     initializeGemini,

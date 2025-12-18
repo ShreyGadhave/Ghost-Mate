@@ -1,0 +1,117 @@
+/* Header Component Styles */
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    height: var(--header-height);
+    -webkit-app-region: drag;
+    user-select: none;
+}
+
+.header-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+/* Status Text */
+.status-time,
+.status-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.status-time {
+    font-family: 'SF Mono', Monaco, 'Fira Code', monospace;
+    font-size: 11px;
+}
+
+/* Click-through Badge */
+.click-through-badge {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Monaco, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hide Button */
+.hide-button {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-default);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.hide-button:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+}
+
+/* Key Badge */
+.key-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'SF Mono', Monaco, monospace;
+    color: var(--text-secondary);
+}
+
+/* Update Button */
+.update-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--error);
+    border-radius: var(--border-radius-sm);
+    color: var(--error);
+    font-size: 12px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.update-button:hover {
+    background: rgba(248, 113, 113, 0.1);
+}
+
+.update-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Close Button */
+.close-button {
+    color: var(--text-secondary);
+}
+
+.close-button:hover {
+    color: var(--error);
+    background: rgba(248, 113, 113, 0.1);
+}

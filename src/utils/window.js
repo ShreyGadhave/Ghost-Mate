@@ -42,7 +42,8 @@ function createWindow(sendToRenderer, geminiSessionRef) {
         { useSystemPicker: true }
     );
 
-    mainWindow.setResizable(false);
+    mainWindow.setResizable(true);
+    mainWindow.setMinimumSize(400, 300);
     mainWindow.setContentProtection(true);
     mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
 
@@ -316,6 +317,19 @@ function setupWindowIpcHandlers(mainWindow, sendToRenderer, geminiSessionRef) {
         if (!mainWindow.isDestroyed()) {
             mainWindow.minimize();
         }
+    });
+
+    ipcMain.handle('window-toggle-maximize', () => {
+        if (!mainWindow.isDestroyed()) {
+            if (mainWindow.isMaximized()) {
+                mainWindow.unmaximize();
+                return { isMaximized: false };
+            } else {
+                mainWindow.maximize();
+                return { isMaximized: true };
+            }
+        }
+        return { isMaximized: false };
     });
 
     ipcMain.on('update-keybinds', (event, newKeybinds) => {
