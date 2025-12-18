@@ -14,24 +14,24 @@ GhostMate operates using a dual-process architecture (Electron Main & Renderer) 
 
 ```mermaid
 graph TD
-    User[User] -->|Interacts| UI[Electron Renderer (React)]
-    User -->|Voice| Mic[Microphone]
-    User -->|Visuals| Screen[Screen Capture]
+    User["User"] -->|Interacts| UI["Electron Renderer (React)"]
+    User -->|Voice| Mic["Microphone"]
+    User -->|Visuals| Screen["Screen Capture"]
 
     subgraph "Electron Application"
         direction TB
-        UI -->|Controls & Settings| IPC[IPC Bridge]
+        UI -->|Controls & Settings| IPC["IPC Bridge"]
         
         subgraph "Main Process"
             IPC
-            AudioMgr[Audio Manager]
-            GeminiMgr[Gemini Integration]
+            AudioMgr["Audio Manager"]
+            GeminiMgr["Gemini Integration"]
         end
     end
 
     subgraph "Google Cloud AI"
-        GenAILive[Gemini Live API (WebSocket)]
-        GenAIContent[Gemini Content API (HTTP)]
+        GenAILive["Gemini Live API (WebSocket)"]
+        GenAIContent["Gemini Content API (HTTP)"]
     end
 
     Mic -->|Audio Stream| UI
@@ -81,8 +81,8 @@ graph TD
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/sohzm/cheating-daddy.git
-    cd cheating-daddy
+    git clone https://github.com/ShreyGadhave/Ghost-Mate.git
+    cd Ghost-Mate
     ```
 
 2.  **Install Dependencies**
